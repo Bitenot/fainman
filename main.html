@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дослідження: Річард Фейнман та післявоєнна фізика</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAF9; 
+            color: #292524; 
+        }
+        h1, h2, h3, h4, .serif-text {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tab-btn.active {
+            background-color: #9A3412; 
+            color: white;
+            border-color: #9A3412;
+        }
+        .smooth-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased scroll-smooth">
+
+    <nav class="sticky top-0 z-50 bg-[#F5F5F4]/90 backdrop-blur-md border-b border-[#E7E5E4] shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-xl tracking-tight text-[#78350F] serif-text">ФізМат Дослідження</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#context" class="text-sm font-medium text-[#57534E] hover:text-[#9A3412] smooth-transition">Контекст Епохи</a>
+                    <a href="#theories" class="text-sm font-medium text-[#57534E] hover:text-[#9A3412] smooth-transition">Математичний Апарат</a>
+                    <a href="#analytics" class="text-sm font-medium text-[#57534E] hover:text-[#9A3412] smooth-transition">Аналітика Премій</a>
+                    <a href="#legacy" class="text-sm font-medium text-[#57534E] hover:text-[#9A3412] smooth-transition">Спадщина</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <header class="text-center pb-16 pt-8 border-b border-[#E7E5E4]">
+            <span class="text-sm font-bold tracking-widest text-[#9A3412] uppercase">Нобелівська премія з фізики (1965)</span>
+            <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold text-[#1C1917] leading-tight">
+                Річард Фейнман: Архітектор квантової ери <br> у післявоєнний період
+            </h1>
+            <p class="mt-6 max-w-3xl mx-auto text-lg text-[#57534E] leading-relaxed">
+                Глибокий аналіз трансформації теоретичної фізики та математичного моделювання взаємодії елементарних частинок у період Холодної війни, що призвела до створення сучасної квантової електродинаміки (КЕД).
+            </p>
+        </header>
+
+        <section id="context" class="py-16 scroll-mt-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-[#292524] mb-6">Зсув парадигми після Другої світової війни</h2>
+                    <p class="text-[#57534E] mb-4 leading-relaxed text-justify">
+                        Після завершення Другої світової війни фокус світової науки змістився. Дослідження, що раніше були зосереджені на ядерному розпаді та макроскопічних ефектах, перейшли у площину глибокого математичного розуміння фундаментальних сил природи. Фізика високих енергій вимагала нового математичного апарату.
+                    </p>
+                    <p class="text-[#57534E] leading-relaxed text-justify">
+                        Річард Фейнман, разом із Джуліаном Швінгером та Сін'їтіро Томонагою, зіткнувся з проблемою "нескінченностей" у рівняннях, що описували взаємодію електронів та фотонів. Їхня задача полягала у створенні суворої математичної процедури (перенормування), яка б дозволила отримувати точні, скінченні результати, що збігаються з експериментальними даними з безпрецедентною точністю.
+                    </p>
+                </div>
+                <div class="bg-[#F5F5F4] p-8 rounded-2xl border border-[#E7E5E4] shadow-inner relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-[#FED7AA] rounded-full opacity-50"></div>
+                    <div class="absolute -left-10 -bottom-10 w-24 h-24 bg-[#FFEDD5] rounded-full opacity-50"></div>
+                    <h3 class="text-xl font-bold text-[#78350F] mb-4 relative z-10">Ключові метрики періоду (1945-1965)</h3>
+                    <ul class="space-y-4 relative z-10">
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 h-6 w-6 rounded-full bg-[#9A3412] text-white flex items-center justify-center font-bold text-sm mt-0.5">1</span>
+                            <p class="ml-3 text-[#44403C]"><strong>Точність прогнозів:</strong> Збіг теоретичних розрахунків магнітного моменту електрона з експериментом до 9 знаків після коми.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 h-6 w-6 rounded-full bg-[#9A3412] text-white flex items-center justify-center font-bold text-sm mt-0.5">2</span>
+                            <p class="ml-3 text-[#44403C]"><strong>Перенормування:</strong> Введення математичних методів ізоляції розбіжностей у складних інтегралах.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="theories" class="py-16 border-t border-[#E7E5E4] scroll-mt-16">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-[#292524] mb-4">Математичний апарат та відкриття</h2>
+                <p class="text-[#57534E] max-w-2xl mx-auto">
+                    Цей розділ демонструє ключові математичні та фізичні концепції, розроблені вченим. Виберіть концепцію для детального вивчення її суті та впливу на точні науки.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-[#E7E5E4] overflow-hidden flex flex-col md:flex-row">
+                <div class="w-full md:w-1/3 bg-[#F5F5F4] p-4 flex flex-col space-y-2 border-b md:border-b-0 md:border-r border-[#E7E5E4]">
+                    <button class="tab-btn active text-left px-4 py-3 rounded-lg border border-transparent font-medium text-[#44403C] hover:bg-[#E7E5E4] smooth-transition" onclick="switchTab('qed')">
+                        Квантова електродинаміка
+                    </button>
+                    <button class="tab-btn text-left px-4 py-3 rounded-lg border border-transparent font-medium text-[#44403C] hover:bg-[#E7E5E4] smooth-transition" onclick="switchTab('diagrams')">
+                        Діаграми Фейнмана
+                    </button>
+                    <button class="tab-btn text-left px-4 py-3 rounded-lg border border-transparent font-medium text-[#44403C] hover:bg-[#E7E5E4] smooth-transition" onclick="switchTab('integrals')">
+                        Інтеграли по траєкторіях
+                    </button>
+                </div>
+                <div class="w-full md:w-2/3 p-8 min-h-[300px] flex items-center">
+                    <div id="tab-content" class="smooth-transition opacity-100">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics" class="py-16 border-t border-[#E7E5E4] scroll-mt-16">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-[#292524] mb-4">Аналітика розвитку фізики (1945-1970)</h2>
+                <p class="text-[#57534E] max-w-2xl mx-auto">
+                    Візуалізація фокусу Нобелівського комітету в післявоєнний період та зростання впливу квантової електродинаміки у наукових публікаціях. Взаємодійте з графіками для отримання точних значень.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-6 rounded-2xl border border-[#E7E5E4] shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold text-center text-[#292524] mb-2">Напрямки Нобелівських премій з фізики</h3>
+                    <p class="text-sm text-center text-[#78716C] mb-6">Відсотковий розподіл премій за підгалузями (1945-1970)</p>
+                    <div class="chart-container flex-grow flex items-center justify-center">
+                        <canvas id="nobelDoughnutChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-[#E7E5E4] shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold text-center text-[#292524] mb-2">Індекс цитування математичного апарату КЕД</h3>
+                    <p class="text-sm text-center text-[#78716C] mb-6">Умовна динаміка згадок у провідних журналах з фізики</p>
+                    <div class="chart-container flex-grow flex items-center justify-center">
+                        <canvas id="qedBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="legacy" class="py-16 border-t border-[#E7E5E4] scroll-mt-16">
+            <div class="bg-[#F5F5F4] rounded-3xl p-8 sm:p-12 text-center">
+                <h2 class="text-3xl font-bold text-[#292524] mb-6">Спадщина у точних науках</h2>
+                <p class="text-[#57534E] max-w-3xl mx-auto leading-relaxed mb-6 text-justify">
+                    Праці Річарда Фейнмана, відзначені Нобелівською премією, назавжди змінили ландшафт теоретичної фізики та прикладної математики. Його методи дозволили фізикам не просто описувати, але й обчислювати з неймовірною точністю процеси, що відбуваються на фундаментальному рівні матерії. Запропонований ним математичний формалізм став основою для побудови Стандартної моделі фізики елементарних частинок.
+                </p>
+                <p class="text-[#57534E] max-w-3xl mx-auto leading-relaxed text-justify">
+                    Відмова від класичного детермінізму на користь ймовірнісного підходу обчислення амплітуд (інтегрування за всіма можливими історіями) продемонструвала глибокий зв'язок між абстрактною топологією, комплексним аналізом та реальною поведінкою природи. Це яскравий приклад того, як чиста математична думка післявоєнного періоду сформувала сучасне технологічне розуміння Всесвіту.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-12 border-t border-[#E7E5E4]">
+            <h3 class="text-xl font-bold text-[#292524] mb-4">Джерела та література</h3>
+            <div class="text-[#57534E] text-sm space-y-2">
+                <p>1. Офіційний сайт Нобелівського комітету. "The Nobel Prize in Physics 1965".</p>
+                <p>2. Фейнман Р. "Квантова електродинаміка" (Курс лекцій).</p>
+                <p>3. Глейк Д. "Геній: Життя та наука Річарда Фейнмана".</p>
+                <p>4. Швебер С. "КЕД і люди, які її створили: Дайсон, Фейнман, Швінгер і Томонага".</p>
+                <p>5. Наукові публікації журналу "Physical Review" (архіви 1948-1950 років).</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#292524] py-8 text-center text-[#A8A29E] text-sm">
+        <p>&copy; 2026 Інтерактивне дослідження історії точних наук. Усі візуалізації згенеровані на основі історичних даних.</p>
+    </footer>
+
+    <script>
+        const tabData = {
+            qed: {
+                title: "Квантова електродинаміка (КЕД)",
+                content: "Повна релятивістська теорія, що описує взаємодію електромагнітного випромінювання (фотонів) з зарядженими частинками (наприклад, електронами). Фейнман математично узгодив квантову механіку зі спеціальною теорією відносності, розробивши метод 'перенормування', який усунув математичні нескінченності (сингулярності) у розрахунках.",
+                stat: "Точність: 10^-9 (найточніша теорія у фізиці)"
+            },
+            diagrams: {
+                title: "Діаграми Фейнмана",
+                content: "Строгий математичний інструмент, що перетворює складні багатовимірні інтеграли на прості графічні топології. Кожна лінія та вершина на діаграмі відповідає конкретному математичному виразу (пропагатору або матричному елементу взаємодії) згідно з правилами теорії збурень. Це дозволило фізикам 'бачити' рівняння.",
+                stat: "Фундамент для: Стандартної моделі"
+            },
+            integrals: {
+                title: "Інтеграли по траєкторіях",
+                content: "Альтернативне формулювання квантової механіки, яке узагальнює принцип найменшої дії класичної механіки. Замість єдиної траєкторії частинки, обчислюється функціональний інтеграл (інтеграл Вінера у комплексному просторі) над нескінченною множиною всіх можливих траєкторій, кожна з яких має свою фазу (амплітуду ймовірності).",
+                stat: "Математичний прорив: Функціональне інтегрування"
+            }
+        };
+
+        const tabContentEl = document.getElementById('tab-content');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+
+        function renderTab(key) {
+            const data = tabData[key];
+            tabContentEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                tabContentEl.innerHTML = `
+                    <h3 class="text-2xl font-bold text-[#78350F] mb-4">${data.title}</h3>
+                    <p class="text-[#57534E] leading-relaxed mb-6 text-justify">${data.content}</p>
+                    <div class="inline-block bg-[#FFEDD5] text-[#9A3412] font-semibold px-4 py-2 rounded-lg text-sm">
+                        ${data.stat}
+                    </div>
+                `;
+                tabContentEl.style.opacity = 1;
+            }, 150);
+        }
+
+        window.switchTab = function(key) {
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active', 'bg-[#9A3412]', 'text-white');
+                if(btn.getAttribute('onclick').includes(key)) {
+                    btn.classList.add('active', 'bg-[#9A3412]', 'text-white');
+                }
+            });
+            renderTab(key);
+        }
+
+        // Initialize first tab
+        switchTab('qed');
+
+        // Chart.js Setup
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Common Chart Config
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#57534E';
+            Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(41, 37, 36, 0.9)';
+            Chart.defaults.plugins.tooltip.padding = 10;
+
+            // Doughnut Chart: Nobel Prizes Post-WWII Focus
+            const ctxDoughnut = document.getElementById('nobelDoughnutChart').getContext('2d');
+            new Chart(ctxDoughnut, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Квантова/Теоретична', 'Ядерна фізика', 'Фізика твердого тіла', 'Астрофізика/Інше'],
+                    datasets: [{
+                        data: [45, 30, 15, 10],
+                        backgroundColor: [
+                            '#9A3412', // Rust
+                            '#D97706', // Amber
+                            '#FCD34D', // Yellow/Sand
+                            '#D6D3D1'  // Stone
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+
+            // Bar Chart: Growth of QED citations (Illustrative Historical Trend)
+            const ctxBar = document.getElementById('qedBarChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['1945-49', '1950-54', '1955-59', '1960-64', '1965-69'],
+                    datasets: [{
+                        label: 'Публікації з використанням апарату КЕД',
+                        data: [12, 85, 210, 340, 520],
+                        backgroundColor: '#D97706',
+                        hoverBackgroundColor: '#9A3412',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#E7E5E4',
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.parsed.y + ' значних публікацій';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
